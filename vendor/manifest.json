@@ -7,7 +7,7 @@
     },
     "@openliri/infra": {
       "file": "openliri-infra-0.1.0.tgz",
-      "sha256": "ce5091057ae4d3387b07e69e38faa96e87b7764646327e08da22eee914a9767c"
+      "sha256": "6cc3c1a5962fe83a9f90ccde508f27cfbe6c2911a180f0da801d31cbda946f52"
     },
     "@openliri/kernel": {
       "file": "openliri-kernel-0.1.0.tgz",
@@ -17,21 +17,9 @@
       "file": "openliri-knowledge-0.1.0.tgz",
       "sha256": "0cc3b49d8b5dbf203a9b168fd2cced578b976c8d89a7246d7ec758edb43eeda3"
     },
-    "@openliri/mail-calendar-mcp": {
-      "file": "openliri-mail-calendar-mcp-0.1.0.tgz",
-      "sha256": "a0c1c59be675dbcf49f63de84cadd8be9b82a3217206327ceb635cd5584b4736"
-    },
     "@openliri/mcp": {
       "file": "openliri-mcp-0.1.0.tgz",
-      "sha256": "efabeb383ddfc516dcc951e546b41094c61e0b16c0c89cd4ce5c448e91dca8ed"
-    },
-    "@openliri/mcp-http": {
-      "file": "openliri-mcp-http-0.1.0.tgz",
-      "sha256": "73ae77757fdb8fabfe0b5a029c7b6ce8f1d64b91e6bac34f922c8baf051ae04e"
-    },
-    "@openliri/media-mcp": {
-      "file": "openliri-media-mcp-0.1.0.tgz",
-      "sha256": "4668ac8bb12e0b0d59aeeee1b09a329515863cb6c7ccb53421ebe9c6c44dfb79"
+      "sha256": "3ab9f7a3a31bdcb25058ca18a843a487c0ad0f0026433eaf91c3adf2d887c4d2"
     },
     "@openliri/notebook": {
       "file": "openliri-notebook-0.1.0.tgz",
@@ -44,10 +32,6 @@
     "@openliri/office-doc": {
       "file": "openliri-office-doc-0.1.0.tgz",
       "sha256": "05dcd13b642653180cf97c5d2731ab1ca3f478e8e144874324fc8e72d7774307"
-    },
-    "@openliri/office-mcp": {
-      "file": "openliri-office-mcp-0.1.0.tgz",
-      "sha256": "1ae3138a7c81f4e69f10e3cbc5b1246524d772ea765234b33d5ec3bcba227e1c"
     },
     "@openliri/sandbox": {
       "file": "openliri-sandbox-0.1.0.tgz",

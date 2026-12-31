@@ -30,10 +30,15 @@ jobs:
         run: |
           mkdir -p release/packages
           for p in packages/*; do
+            [ -f "$p/package.json" ] || continue
+            # #2767：跳过 @shared/* 内部包，仅打包可发布 workspace 包
+            if grep -q '"name"[[:space:]]*:[[:space:]]*"@shared/' "$p/package.json"; then
+              echo "skip internal package $p"
+              continue
+            fi
             (cd "$p" && npm pack --pack-destination "$GITHUB_WORKSPACE/release/packages")
           done
-      - name: Publish to GitHub Packages (best effort)
-        continue-on-error: true
+      - name: Publish to GitHub Packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -47,5 +52,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${GITHUB_REF_NAME}" release/packages/*.tgz \
-            --generate-notes --title "${GITHUB_REF_NAME}"
+          # #2767：幂等创建/上传 Release（tag/release 已存在时改为 --clobber 上传）
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" release/packages/*.tgz --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" release/packages/*.tgz \
+              --generate-notes --title "${GITHUB_REF_NAME}"
+          fi

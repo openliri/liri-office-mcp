@@ -7,7 +7,7 @@
     },
     "infra.tgz": {
       "file": "infra.tgz",
-      "sha256": "c91c3bf7ae8d05dac35666694dbba6bb7e56932690f0cfc298de53443f803254"
+      "sha256": "ee740ac8ca9f6371b854490d10766c4229e5bb8e8662bf8adea29df978465c30"
     },
     "kernel.tgz": {
       "file": "kernel.tgz",

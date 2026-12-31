@@ -79,7 +79,7 @@ describe('office-mcp', () => {
     const dir = makeTempDir();
     const result = await executeOfficeMcpTool(
       'doc_generate',
-      { title: MCP Doc , content: '# Hello\nMCP', type: 'docx' },
+      { title: 'MCP Doc ' + Date.now(), content: '# Hello\nMCP', type: 'docx' },
       { workspaceRoot: dir }
     );
     expect(result.isError).not.toBe(true);

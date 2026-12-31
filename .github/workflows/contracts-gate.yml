@@ -10,4 +10,4 @@ jobs:
   gate:
     uses: openliri/liri-mcp-contracts/.github/workflows/mcp-gate.yml@main
     with:
-      office: office
+      kind: office

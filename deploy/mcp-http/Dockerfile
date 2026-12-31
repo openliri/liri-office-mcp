@@ -7,6 +7,8 @@ WORKDIR /workspace
 # 仅复制根 workspace 清单与 packages，安装独立 MCP 依赖
 COPY package.json bun.lock ./
 COPY packages ./packages
+# #2766：package.json 含 file:./vendor/*.tgz 依赖，install 前必须复制 vendor
+COPY vendor ./vendor
 RUN bun install --frozen-lockfile --production
 
 ENV MCP_HTTP_HOST=0.0.0.0 \

@@ -7,7 +7,7 @@
     },
     "infra.tgz": {
       "file": "infra.tgz",
-      "sha256": "ee740ac8ca9f6371b854490d10766c4229e5bb8e8662bf8adea29df978465c30"
+      "sha256": "90e672c7fa962683f62711d64ab666b77d2d9a379f8da55b42611ff16d247dd8"
     },
     "kernel.tgz": {
       "file": "kernel.tgz",
@@ -47,7 +47,7 @@
     },
     "service.tgz": {
       "file": "service.tgz",
-      "sha256": "2eb4599d7df345e1d9ff8d291b1f5cb0619fd91ca611c28a4546c6bbc1eaf348"
+      "sha256": "444a68a2a14d594b4e819c657783f684fb9544e65ef5e77de2758a683bf629a8"
     },
     "tool-base.tgz": {
       "file": "tool-base.tgz",

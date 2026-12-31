@@ -1,0 +1,87 @@
+{
+  "version": "0.1.0",
+  "packages": {
+    "@openliri/docs": {
+      "file": "openliri-docs-0.1.0.tgz",
+      "sha256": "74263e06f8b51de3a90b08430f6539419f81732e21207fc879ff20ebb1a33d34"
+    },
+    "@openliri/infra": {
+      "file": "openliri-infra-0.1.0.tgz",
+      "sha256": "ce5091057ae4d3387b07e69e38faa96e87b7764646327e08da22eee914a9767c"
+    },
+    "@openliri/kernel": {
+      "file": "openliri-kernel-0.1.0.tgz",
+      "sha256": "c0c9b1c4f41c5caa4bc5bd365d86c2648a95c626357b46b9d74ed787bcecfc16"
+    },
+    "@openliri/knowledge": {
+      "file": "openliri-knowledge-0.1.0.tgz",
+      "sha256": "0cc3b49d8b5dbf203a9b168fd2cced578b976c8d89a7246d7ec758edb43eeda3"
+    },
+    "@openliri/mail-calendar-mcp": {
+      "file": "openliri-mail-calendar-mcp-0.1.0.tgz",
+      "sha256": "a0c1c59be675dbcf49f63de84cadd8be9b82a3217206327ceb635cd5584b4736"
+    },
+    "@openliri/mcp": {
+      "file": "openliri-mcp-0.1.0.tgz",
+      "sha256": "efabeb383ddfc516dcc951e546b41094c61e0b16c0c89cd4ce5c448e91dca8ed"
+    },
+    "@openliri/mcp-http": {
+      "file": "openliri-mcp-http-0.1.0.tgz",
+      "sha256": "73ae77757fdb8fabfe0b5a029c7b6ce8f1d64b91e6bac34f922c8baf051ae04e"
+    },
+    "@openliri/media-mcp": {
+      "file": "openliri-media-mcp-0.1.0.tgz",
+      "sha256": "4668ac8bb12e0b0d59aeeee1b09a329515863cb6c7ccb53421ebe9c6c44dfb79"
+    },
+    "@openliri/notebook": {
+      "file": "openliri-notebook-0.1.0.tgz",
+      "sha256": "fbc7d8fdb67935e992432f9444aa2ce2f83cec7bd3a5cc6d6dc10846ea2a39e2"
+    },
+    "@openliri/office": {
+      "file": "openliri-office-0.1.0.tgz",
+      "sha256": "9a8cf078a36d0e8a252081c1b401a8bb29d780f5395becaef9d3bbb57f1d107a"
+    },
+    "@openliri/office-doc": {
+      "file": "openliri-office-doc-0.1.0.tgz",
+      "sha256": "05dcd13b642653180cf97c5d2731ab1ca3f478e8e144874324fc8e72d7774307"
+    },
+    "@openliri/office-mcp": {
+      "file": "openliri-office-mcp-0.1.0.tgz",
+      "sha256": "1ae3138a7c81f4e69f10e3cbc5b1246524d772ea765234b33d5ec3bcba227e1c"
+    },
+    "@openliri/sandbox": {
+      "file": "openliri-sandbox-0.1.0.tgz",
+      "sha256": "7424aae52c219ed75d67924f247484b89962feb953373cd41dc9c2b41f3d94ac"
+    },
+    "@openliri/service": {
+      "file": "openliri-service-0.1.0.tgz",
+      "sha256": "753121fea123804b088f668a1c5973afbbfec87efe775814cc0d557cb8c8c472"
+    },
+    "@openliri/tool-base": {
+      "file": "openliri-tool-base-0.1.0.tgz",
+      "sha256": "622d75414d76db8fc874d905e1902199ba01bfb240377060a2cbb10155fb2de5"
+    },
+    "@openliri/tool-media": {
+      "file": "openliri-tool-media-0.1.0.tgz",
+      "sha256": "5dbb4c11c5a7b9ac33d1ea961971f72e53dd1b90fd27687f63da211265631d0d"
+    },
+    "@openliri/tool-office": {
+      "file": "openliri-tool-office-0.1.0.tgz",
+      "sha256": "9eb241d083a1ad9e4fa69f88e1a1f6764cd6355af5d4fa414dc3bab34db6f5b6"
+    },
+    "@openliri/tool-runtime": {
+      "file": "openliri-tool-runtime-0.1.0.tgz",
+      "sha256": "6eef35dd7cccc4b96dd343ad3e2ad11a8ba1e1c8d9824b045f0505d7a8c4232d"
+    },
+    "@openliri/tool-web": {
+      "file": "openliri-tool-web-0.1.0.tgz",
+      "sha256": "57d3a7026a95d863c0654c2fefa9f489b6963f8ee43ef5618b4d573588d320c0"
+    }
+  },
+  "vendor": {
+    "xlsx": {
+      "file": "xlsx-0.20.2.tgz",
+      "sha256": "14e0f4cf262c222f61a426864d192b71733a2af4a2b5c2c42d1e45317f246f7c"
+    }
+  }
+}

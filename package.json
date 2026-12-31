@@ -1,0 +1,67 @@
+{
+  "name": "liri-office-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
+    "test": "bun test",
+    "smoke": "bun run scripts/smoke-office-media-mcp.ts",
+    "smoke:http": "bun run scripts/smoke-mcp-http.ts"
+  },
+  "overrides": {
+    "@openliri/docs": "file:./vendor/docs.tgz",
+    "@openliri/infra": "file:./vendor/infra.tgz",
+    "@openliri/kernel": "file:./vendor/kernel.tgz",
+    "@openliri/knowledge": "file:./vendor/knowledge.tgz",
+    "@openliri/mcp": "file:./vendor/mcp.tgz",
+    "@openliri/notebook": "file:./vendor/notebook.tgz",
+    "@openliri/office": "file:./vendor/office.tgz",
+    "@openliri/office-doc": "file:./vendor/office-doc.tgz",
+    "@openliri/sandbox": "file:./vendor/sandbox.tgz",
+    "@openliri/service": "file:./vendor/service.tgz",
+    "@openliri/tool-base": "file:./vendor/tool-base.tgz",
+    "@openliri/tool-media": "file:./vendor/tool-media.tgz",
+    "@openliri/tool-office": "file:./vendor/tool-office.tgz",
+    "@openliri/tool-runtime": "file:./vendor/tool-runtime.tgz",
+    "@openliri/tool-web": "file:./vendor/tool-web.tgz",
+    "xlsx": "file:./vendor/xlsx.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "bun-types": "1.4.0",
+    "typescript": "^5.6.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@openliri/mcp-http": "workspace:*",
+    "@openliri/office-mcp": "workspace:*",
+    "@openliri/media-mcp": "workspace:*",
+    "@openliri/mail-calendar-mcp": "workspace:*"
+  },
+  "dependencies": {
+    "@openliri/docs": "file:./vendor/docs.tgz",
+    "@openliri/infra": "file:./vendor/infra.tgz",
+    "@openliri/kernel": "file:./vendor/kernel.tgz",
+    "@openliri/knowledge": "file:./vendor/knowledge.tgz",
+    "@openliri/mcp": "file:./vendor/mcp.tgz",
+    "@openliri/notebook": "file:./vendor/notebook.tgz",
+    "@openliri/office": "file:./vendor/office.tgz",
+    "@openliri/office-doc": "file:./vendor/office-doc.tgz",
+    "@openliri/sandbox": "file:./vendor/sandbox.tgz",
+    "@openliri/service": "file:./vendor/service.tgz",
+    "@openliri/tool-base": "file:./vendor/tool-base.tgz",
+    "@openliri/tool-media": "file:./vendor/tool-media.tgz",
+    "@openliri/tool-office": "file:./vendor/tool-office.tgz",
+    "@openliri/tool-runtime": "file:./vendor/tool-runtime.tgz",
+    "@openliri/tool-web": "file:./vendor/tool-web.tgz",
+    "xlsx": "file:./vendor/xlsx.tgz",
+    "handlebars": "^4.7.9",
+    "@shared/types": "workspace:*",
+    "@shared/constants": "workspace:*",
+    "@shared/events": "workspace:*",
+    "@shared/utils": "workspace:*",
+    "@shared/ownership": "workspace:*"
+  }
+}

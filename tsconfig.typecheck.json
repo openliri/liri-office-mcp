@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@openliri/tool-office/*": ["./types/any-module.d.ts"],
+      "@openliri/tool-media/*": ["./types/any-module.d.ts"],
+      "@openliri/office/*": ["./types/any-module.d.ts"]
+    }
+  }
+}

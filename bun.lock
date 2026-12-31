@@ -10,6 +10,7 @@
         "@openliri/kernel": "file:./vendor/kernel.tgz",
         "@openliri/knowledge": "file:./vendor/knowledge.tgz",
         "@openliri/mcp": "file:./vendor/mcp.tgz",
+        "@openliri/mcp-http": "file:./vendor/mcp-http.tgz",
         "@openliri/notebook": "file:./vendor/notebook.tgz",
         "@openliri/office": "file:./vendor/office.tgz",
         "@openliri/office-doc": "file:./vendor/office-doc.tgz",
@@ -31,7 +32,6 @@
       "devDependencies": {
         "@modelcontextprotocol/sdk": "^1.29.0",
         "@openliri/mail-calendar-mcp": "workspace:*",
-        "@openliri/mcp-http": "workspace:*",
         "@openliri/office-mcp": "workspace:*",
         "@types/node": "^22.0.0",
         "bun-types": "1.4.0",
@@ -44,13 +44,6 @@
       "bin": {
         "mail-calendar-mcp": "./src/server.ts",
       },
-      "dependencies": {
-        "@modelcontextprotocol/sdk": "^1.29.0",
-      },
-    },
-    "packages/mcp-http": {
-      "name": "@openliri/mcp-http",
-      "version": "0.1.0",
       "dependencies": {
         "@modelcontextprotocol/sdk": "^1.29.0",
       },
@@ -98,6 +91,7 @@
     "@openliri/kernel": "file:./vendor/kernel.tgz",
     "@openliri/knowledge": "file:./vendor/knowledge.tgz",
     "@openliri/mcp": "file:./vendor/mcp.tgz",
+    "@openliri/mcp-http": "file:./vendor/mcp-http.tgz",
     "@openliri/notebook": "file:./vendor/notebook.tgz",
     "@openliri/office": "file:./vendor/office.tgz",
     "@openliri/office-doc": "file:./vendor/office-doc.tgz",
@@ -195,7 +189,7 @@
 
     "@openliri/docs": ["@openliri/docs@./vendor/docs.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "chalk": "^5.3.0" } }, "sha512-D14cjR/zW91sdBlh/lOkZHs96T961csL4Qb1aC9D6iBuZun1hqz8yoDHwPyvfqhmwvYt08AtMZBIwJuQbwOTDw=="],
 
-    "@openliri/infra": ["@openliri/infra@./vendor/infra.tgz", { "dependencies": { "@napi-rs/canvas": "^0.1.100", "@openliri/kernel": "0.1.0", "@opentelemetry/api": "^1.9.1", "@opentelemetry/context-async-hooks": "^2.7.0", "@opentelemetry/core": "^2.7.0", "@opentelemetry/exporter-metrics-otlp-http": "^0.215.0", "@opentelemetry/exporter-metrics-otlp-proto": "^0.215.0", "@opentelemetry/exporter-trace-otlp-http": "^0.215.0", "@opentelemetry/exporter-trace-otlp-proto": "^0.215.0", "@opentelemetry/resources": "^2.7.0", "@opentelemetry/sdk-metrics": "^2.7.0", "@opentelemetry/sdk-trace-base": "^2.7.0", "@opentelemetry/semantic-conventions": "^1.40.0", "@pdf-lib/fontkit": "^1.1.1", "chalk": "^5.3.0", "commander": "^12.1.0", "croner": "^10.0.1", "glob": "^13.0.6", "gray-matter": "^4.0.3", "https-proxy-agent": "^7.0.4", "js-tiktoken": "^1.0.21", "js-yaml": "^4.2.0", "lru-cache": "^11.3.5", "mammoth": "^1.12.0", "pdf-lib": "^1.17.1", "pdfjs-dist": "^5.7.284", "sharp": "^0.34.5", "uuid": "^13.0.0", "xlsx": "0.20.2", "zod": "^3.23.0" } }, "sha512-fQKqQPLXwWh7ABKTnMe8YOcZml99n+dAcJqaKe+ddbCxTwhHLpKEqvLIGlTSLyM+KakY6KAIlWqpztnlHfH+0w=="],
+    "@openliri/infra": ["@openliri/infra@./vendor/infra.tgz", { "dependencies": { "@napi-rs/canvas": "^0.1.100", "@openliri/kernel": "0.1.0", "@opentelemetry/api": "^1.9.1", "@opentelemetry/context-async-hooks": "^2.7.0", "@opentelemetry/core": "^2.7.0", "@opentelemetry/exporter-metrics-otlp-http": "^0.215.0", "@opentelemetry/exporter-metrics-otlp-proto": "^0.215.0", "@opentelemetry/exporter-trace-otlp-http": "^0.215.0", "@opentelemetry/exporter-trace-otlp-proto": "^0.215.0", "@opentelemetry/resources": "^2.7.0", "@opentelemetry/sdk-metrics": "^2.7.0", "@opentelemetry/sdk-trace-base": "^2.7.0", "@opentelemetry/semantic-conventions": "^1.40.0", "@pdf-lib/fontkit": "^1.1.1", "chalk": "^5.3.0", "commander": "^12.1.0", "croner": "^10.0.1", "glob": "^13.0.6", "gray-matter": "^4.0.3", "https-proxy-agent": "^7.0.4", "js-tiktoken": "^1.0.21", "js-yaml": "^4.2.0", "lru-cache": "^11.3.5", "mammoth": "^1.12.0", "pdf-lib": "^1.17.1", "pdfjs-dist": "^5.7.284", "sharp": "^0.34.5", "uuid": "^13.0.0", "xlsx": "0.20.2", "zod": "^3.23.0" } }, "sha512-5g+So92Or2zIjv+G0KKMj3bpzgX+9WUZYOCEiB4x4XHWyXBc3Qst9ZMaPYaoBSeWfNsRdrNeiJxX4Sfn82flTA=="],
 
     "@openliri/kernel": ["@openliri/kernel@./vendor/kernel.tgz", { "dependencies": { "@opentelemetry/api": "^1.9.0" } }, "sha512-1MZs2jYcWt2Qcp/5jUbuinuPMP7dZSnA882Ah1emm/ZEYcCRFO9oCf765y1vgEjqiU6r4/7bY8+IgsOiz0PKAw=="],
 
@@ -203,9 +197,9 @@
 
     "@openliri/mail-calendar-mcp": ["@openliri/mail-calendar-mcp@workspace:packages/mail-calendar-mcp"],
 
-    "@openliri/mcp": ["@openliri/mcp@./vendor/mcp.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp-http": "0.1.0" } }, "sha512-iAKZMD9Moka6xPCn4NEsfkE/Mzqh+4bHA+7nUqrUJch9AqjQff5dkwEtN1URQRJvgpiUUa/HWExPFvbKDIxDQA=="],
+    "@openliri/mcp": ["@openliri/mcp@./vendor/mcp.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0" } }, "sha512-6DtXr5HW7KNh/r6Gjb4aSHJFLc+5huyQdWVQntdIK8XX5gDaExnWDGK/mEoFxKW7BM3AkR7OXkWHih5HNenK8A=="],
 
-    "@openliri/mcp-http": ["@openliri/mcp-http@workspace:packages/mcp-http"],
+    "@openliri/mcp-http": ["@openliri/mcp-http@./vendor/mcp-http.tgz", { "dependencies": { "@modelcontextprotocol/sdk": "^1.29.0" }, "bin": { "mcp-http": "./src/index.ts" } }, "sha512-KRy7Eb2Dqyz9QvwW8+MM2vLYQ18NLwB5lLjQ3gikI1BsmJ120wyTua1ZVe/3QxS7f+BkYkhW4Z8JOMnah2Gnrw=="],
 
     "@openliri/notebook": ["@openliri/notebook@./vendor/notebook.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-60sGH1CZuN2C8+rdUe/tiejAvHI0dMrgh8ctIZZF9IGRQWh8IG7x5QeeX4vytlGNLOg1kC2Xuj7mmmZQbX5ipg=="],
 

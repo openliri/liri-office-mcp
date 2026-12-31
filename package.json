@@ -28,14 +28,14 @@
     "@openliri/tool-office": "file:./vendor/tool-office.tgz",
     "@openliri/tool-runtime": "file:./vendor/tool-runtime.tgz",
     "@openliri/tool-web": "file:./vendor/tool-web.tgz",
-    "xlsx": "file:./vendor/xlsx.tgz"
+    "xlsx": "file:./vendor/xlsx.tgz",
+    "@openliri/mcp-http": "file:./vendor/mcp-http.tgz"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "bun-types": "1.4.0",
     "typescript": "^5.6.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
-    "@openliri/mcp-http": "workspace:*",
     "@openliri/office-mcp": "workspace:*",
     "@openliri/mail-calendar-mcp": "workspace:*"
   },
@@ -61,6 +61,7 @@
     "@shared/constants": "workspace:*",
     "@shared/events": "workspace:*",
     "@shared/utils": "workspace:*",
-    "@shared/ownership": "workspace:*"
+    "@shared/ownership": "workspace:*",
+    "@openliri/mcp-http": "file:./vendor/mcp-http.tgz"
   }
 }

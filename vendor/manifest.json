@@ -7,11 +7,11 @@
     },
     "infra.tgz": {
       "file": "infra.tgz",
-      "sha256": "6cc3c1a5962fe83a9f90ccde508f27cfbe6c2911a180f0da801d31cbda946f52"
+      "sha256": "04f5d4bd8c1bbffd2305a0d7ac83b9c570a0233704c24b7d48f2d99d3acc2e83"
     },
     "kernel.tgz": {
       "file": "kernel.tgz",
-      "sha256": "c0c9b1c4f41c5caa4bc5bd365d86c2648a95c626357b46b9d74ed787bcecfc16"
+      "sha256": "323c02c6c5784ed2c313619212466f0f565ee6b098fc7ff1519a729e7d22b635"
     },
     "knowledge.tgz": {
       "file": "knowledge.tgz",
@@ -27,11 +27,15 @@
     },
     "notebook.tgz": {
       "file": "notebook.tgz",
-      "sha256": "fbc7d8fdb67935e992432f9444aa2ce2f83cec7bd3a5cc6d6dc10846ea2a39e2"
+      "sha256": "7d7a18752a02568fc6d50c25ea3117e88a5145aae47d6e6fad059fb05f192944"
     },
     "office-doc.tgz": {
       "file": "office-doc.tgz",
-      "sha256": "05dcd13b642653180cf97c5d2731ab1ca3f478e8e144874324fc8e72d7774307"
+      "sha256": "dc4a07f33b6744cf5911a7a1a0d0efa2e035ad8a1e7d6eb6af79dd2a29214e89"
+    },
+    "office-pdf.tgz": {
+      "file": "office-pdf.tgz",
+      "sha256": "9561a0127965e4f490e080254c08198c1d7b04630f8e64e944a45b0a199ba157"
     },
     "office.tgz": {
       "file": "office.tgz",
@@ -39,31 +43,31 @@
     },
     "sandbox.tgz": {
       "file": "sandbox.tgz",
-      "sha256": "7424aae52c219ed75d67924f247484b89962feb953373cd41dc9c2b41f3d94ac"
+      "sha256": "ac5984b8c3b88ddbb6555e99a3e4f7363445deee491b7a317c3b74df9f7e73fb"
     },
     "service.tgz": {
       "file": "service.tgz",
-      "sha256": "753121fea123804b088f668a1c5973afbbfec87efe775814cc0d557cb8c8c472"
+      "sha256": "9d45bdf07358bdfc04aea9e03240512efc66a3b262398d97b6f6f910d9bfdade"
     },
     "tool-base.tgz": {
       "file": "tool-base.tgz",
-      "sha256": "622d75414d76db8fc874d905e1902199ba01bfb240377060a2cbb10155fb2de5"
+      "sha256": "140c58a8e1e79bc55128d9803eb613bfbd031de6310184fa6dac8cd07967b686"
     },
     "tool-media.tgz": {
       "file": "tool-media.tgz",
-      "sha256": "5dbb4c11c5a7b9ac33d1ea961971f72e53dd1b90fd27687f63da211265631d0d"
+      "sha256": "a8f4ada5ed73333cda2c493165a00470b1ed3dbc7e35da7189244cd714d4f607"
     },
     "tool-office.tgz": {
       "file": "tool-office.tgz",
-      "sha256": "9eb241d083a1ad9e4fa69f88e1a1f6764cd6355af5d4fa414dc3bab34db6f5b6"
+      "sha256": "5af59b00a2f085ee4eb90bc7b88ccd0408f43a309df2efdfb0f5b974797c961f"
     },
     "tool-runtime.tgz": {
       "file": "tool-runtime.tgz",
-      "sha256": "6eef35dd7cccc4b96dd343ad3e2ad11a8ba1e1c8d9824b045f0505d7a8c4232d"
+      "sha256": "77467589053bf25a7b209b2155f919f8c69ba12724b9f5a9511d901ce3278076"
     },
     "tool-web.tgz": {
       "file": "tool-web.tgz",
-      "sha256": "57d3a7026a95d863c0654c2fefa9f489b6963f8ee43ef5618b4d573588d320c0"
+      "sha256": "b954012e1eca6010c5664972a19f3c4e0d791ffe25a4ef4f4ae280236e6794d7"
     },
     "xlsx.tgz": {
       "file": "xlsx.tgz",

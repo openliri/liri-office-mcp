@@ -75,6 +75,31 @@ describe('office-mcp', () => {
     expect(payload.failureKind).toBe('workspace_escape');
   });
 
+  it('rejects workspace escape paths in new PDF path params', async () => {
+    const dir = makeTempDir();
+    for (const args of [
+      {
+        action: 'image_overlay',
+        filepath: 'a.pdf',
+        image_path: join(tmpdir(), 'outside-image.png'),
+      },
+      {
+        action: 'insert_pages',
+        filepath: 'a.pdf',
+        source_filepath: join(tmpdir(), 'outside-source.pdf'),
+      },
+    ]) {
+      const result = await executeOfficeMcpTool('pdf', args, {
+        workspaceRoot: dir,
+      });
+      expect(result.isError).toBe(true);
+      const payload = JSON.parse(contentText(result)) as {
+        failureKind?: string;
+      };
+      expect(payload.failureKind).toBe('workspace_escape');
+    }
+  });
+
   it('doc_generate writes an artifact inside workspace without base64', async () => {
     const dir = makeTempDir();
     const result = await executeOfficeMcpTool(

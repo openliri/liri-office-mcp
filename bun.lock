@@ -14,6 +14,7 @@
         "@openliri/notebook": "file:./vendor/notebook.tgz",
         "@openliri/office": "file:./vendor/office.tgz",
         "@openliri/office-doc": "file:./vendor/office-doc.tgz",
+        "@openliri/office-pdf": "file:./vendor/office-pdf.tgz",
         "@openliri/sandbox": "file:./vendor/sandbox.tgz",
         "@openliri/service": "file:./vendor/service.tgz",
         "@openliri/tool-base": "file:./vendor/tool-base.tgz",
@@ -95,6 +96,7 @@
     "@openliri/notebook": "file:./vendor/notebook.tgz",
     "@openliri/office": "file:./vendor/office.tgz",
     "@openliri/office-doc": "file:./vendor/office-doc.tgz",
+    "@openliri/office-pdf": "file:./vendor/office-pdf.tgz",
     "@openliri/sandbox": "file:./vendor/sandbox.tgz",
     "@openliri/service": "file:./vendor/service.tgz",
     "@openliri/tool-base": "file:./vendor/tool-base.tgz",
@@ -208,6 +210,8 @@
     "@openliri/office-doc": ["@openliri/office-doc@./vendor/office-doc.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/service": "0.1.0" } }, "sha512-Ywp2meIdoclp1Hw/UILahFqUPUV3hZrz8K04PNT29Bhcc++S+4jhxJJht6fI6nwJ2FXrvpCWreTbwFOUzLiDtg=="],
 
     "@openliri/office-mcp": ["@openliri/office-mcp@workspace:packages/office-mcp"],
+
+    "@openliri/office-pdf": ["@openliri/office-pdf@./vendor/office-pdf.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-W4ioL1dpQq3xfN3SjSP0y7E2uLxnbj4FSFXmwxMsdMbZfq8BkD+j/QTmpBNxC0kLVZcgP8SKVyBboSPD45vYiw=="],
 
     "@openliri/sandbox": ["@openliri/sandbox@./vendor/sandbox.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0" } }, "sha512-lJxiNtGmcBiVKBg/qcWpkAeZMeU2NbuNCVhfDGvcGfHiAZEWb2qHI8eDXd1GLsMsxbaBr0GJd+9wrrIe/fH76g=="],
 

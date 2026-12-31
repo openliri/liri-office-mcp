@@ -5,7 +5,8 @@
     "paths": {
       "@openliri/tool-office/*": ["./types/host-tools.d.ts"],
       "@openliri/tool-media/*": ["./types/host-tools.d.ts"],
-      "@openliri/office/*": ["./types/host-tools.d.ts"]
+      "@openliri/office/*": ["./types/host-tools.d.ts"],
+      "@openliri/office-doc/*": ["./types/host-tools.d.ts"]
     }
   }
 }

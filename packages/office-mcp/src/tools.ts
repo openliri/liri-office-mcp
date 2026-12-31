@@ -91,7 +91,7 @@ const TOOL_SPECS: readonly OfficeMcpToolSpec[] = [
     name: 'office_edit',
     liriName: 'office:edit',
     description:
-      'Locally edit an existing docx/xlsx/pptx document and save a copy to a workspace path. Use op=help/query first when structure is unknown. Original file is not modified in place unless save_mode allows it.',
+      'Locally edit an existing docx/xlsx/pptx document and save a copy to a workspace path. Use op=help/query first when structure is unknown. Original file is not modified in place unless save_mode allows it. In Liri Office draft sessions, expected_revision enables optimistic concurrency.',
     params: [
       {
         name: 'file_path',
@@ -137,21 +137,27 @@ const TOOL_SPECS: readonly OfficeMcpToolSpec[] = [
         type: 'boolean',
         description: 'Render and visually check result',
       },
+      {
+        name: 'expected_revision',
+        type: 'number',
+        description:
+          'Optional draft revision for Liri Office edit-session optimistic concurrency',
+      },
     ],
   },
   {
     name: 'pdf',
     liriName: 'pdf',
     description:
-      'Generate, merge, split, rotate, crop, watermark, or inspect PDF files. Generated artifacts are written to workspace paths and returned as path references.',
+      'Generate or edit PDF files: merge/split/extract/reorder/duplicate/rotate/crop/insert pages, watermark, page numbers, metadata, text/image overlays, stamps, annotations, and form filling. Outputs are written to workspace paths and returned as path references.',
     params: [
       {
         name: 'action',
         type: 'string',
         description:
-          'Action: generate/merge/split/rotate/crop/watermark/page_numbers/set_metadata/info/extract',
+          'Action: generate/merge/split/extract_pages/rotate/reorder/delete_pages/duplicate_pages/crop/insert_blank_page/insert_pages/watermark/page_numbers/set_metadata/text_overlay/image_overlay/fill_form/stamp/annotation',
       },
-      { name: 'title', type: 'string', description: 'PDF title (generate)' },
+      { name: 'title', type: 'string', description: 'PDF title (generate/set_metadata)' },
       {
         name: 'content',
         type: 'string',
@@ -168,8 +174,43 @@ const TOOL_SPECS: readonly OfficeMcpToolSpec[] = [
         description: 'Output filename (generate)',
       },
       { name: 'filepath', type: 'string', description: 'Input PDF path' },
-      { name: 'filepaths', type: 'array', description: 'Input PDF paths' },
+      { name: 'filepaths', type: 'array', description: 'Input PDF paths (merge)' },
       { name: 'pages', type: 'string', description: 'Page selection/range' },
+      { name: 'order', type: 'array', description: 'Full page order for reorder' },
+      { name: 'split_ranges', type: 'array', description: 'Page ranges for split' },
+      { name: 'top', type: 'number', description: 'Crop top margin (pt)' },
+      { name: 'bottom', type: 'number', description: 'Crop bottom margin (pt)' },
+      { name: 'left', type: 'number', description: 'Crop left margin (pt)' },
+      { name: 'right', type: 'number', description: 'Crop right margin (pt)' },
+      { name: 'rotation', type: 'number', description: 'Rotation degrees' },
+      { name: 'text', type: 'string', description: 'Text for watermark/overlay/stamp/annotation' },
+      { name: 'font_size', type: 'number', description: 'Font size in pt' },
+      { name: 'opacity', type: 'number', description: 'Opacity 0-1' },
+      { name: 'color', type: 'string', description: 'Color #RRGGBB' },
+      { name: 'page_number_format', type: 'string', description: 'Page number format' },
+      { name: 'position', type: 'string', description: 'Page number position' },
+      { name: 'margin', type: 'number', description: 'Page number margin (pt)' },
+      { name: 'start_number', type: 'number', description: 'Page number start' },
+      { name: 'author', type: 'string', description: 'PDF author' },
+      { name: 'subject', type: 'string', description: 'PDF subject' },
+      { name: 'keywords', type: 'array', description: 'PDF keywords' },
+      { name: 'page', type: 'number', description: 'Target page (1-based)' },
+      { name: 'x', type: 'number', description: 'Overlay x coordinate (pt)' },
+      { name: 'y', type: 'number', description: 'Overlay y coordinate (pt)' },
+      { name: 'width', type: 'number', description: 'Overlay/blank page width (pt)' },
+      { name: 'height', type: 'number', description: 'Overlay/blank page height (pt)' },
+      { name: 'image_path', type: 'string', description: 'PNG/JPEG image path for image_overlay' },
+      { name: 'fields', type: 'object', description: 'AcroForm field values for fill_form' },
+      { name: 'flatten', type: 'boolean', description: 'Flatten form fields' },
+      {
+        name: 'annotation_type',
+        type: 'string',
+        description: 'Annotation type',
+        enum: ['highlight', 'note'],
+      },
+      { name: 'source_filepath', type: 'string', description: 'Source PDF for insert_pages' },
+      { name: 'after_page', type: 'number', description: 'Insert after page (0=start)' },
+      { name: 'blank_count', type: 'number', description: 'Blank pages to insert' },
       { name: 'output_path', type: 'string', description: 'Output PDF path' },
     ],
   },
@@ -348,7 +389,7 @@ async function createLiriTool(name: OfficeMcpToolName): Promise<LiriTool> {
     }
     case 'office_edit': {
       const { createOfficeEditTool } =
-        await import('@openliri/office/doc/edit/OfficeEditTool');
+        await import('@openliri/office-doc/edit/OfficeEditTool');
       return createOfficeEditTool() as unknown as LiriTool;
     }
     case 'pdf': {
@@ -440,6 +481,8 @@ function normalizeOfficeArgs(
     'filename',
     'filePath',
     'input',
+    'source_filepath',
+    'image_path',
   ]);
   const normalized: Record<string, unknown> = { ...args };
   const checkPath = (raw: unknown): string | null => {
@@ -458,9 +501,10 @@ function normalizeOfficeArgs(
       normalized[key] = isAbsolute(raw) ? raw : resolve(workspaceRoot, raw);
     }
   }
-  if (Array.isArray(normalized['filepaths'])) {
+  for (const listKey of ['filepaths', 'source_filepaths']) {
+    if (!Array.isArray(normalized[listKey])) continue;
     const list: string[] = [];
-    for (const raw of normalized['filepaths']) {
+    for (const raw of normalized[listKey] as unknown[]) {
       const error = checkPath(raw);
       if (error) return { error };
       list.push(
@@ -469,7 +513,7 @@ function normalizeOfficeArgs(
           : String(raw)
       );
     }
-    normalized['filepaths'] = list;
+    normalized[listKey] = list;
   }
   return { args: normalized };
 }

@@ -10,8 +10,6 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 
 import { startOfficeHttpMcpServer } from '@openliri/office-mcp/httpServer';
-import { startMediaHttpMcpServer } from '@openliri/media-mcp/httpServer';
-
 const tempDirs: string[] = [];
 const previousEnv = new Map<string, string | undefined>();
 
@@ -94,30 +92,6 @@ describe('MCP Streamable HTTP（office/media）', () => {
     }
   });
 
-  it('media HTTP MCP 绑定指定子域（audio）并返回对应工具', async () => {
-    const handle = await startMediaHttpMcpServer({
-      host: '127.0.0.1',
-      port: 0,
-      authToken: 'media-token',
-      domain: 'audio',
-      workspaceRoot: makeWorkspace(),
-    });
-    try {
-      const { client, transport } = await connect(handle.url, 'media-token');
-      try {
-        const tools = await client.listTools();
-        const names = tools.tools.map((tool) => tool.name);
-        expect(names).toContain('tts');
-        expect(names).not.toContain('image_generate');
-      } finally {
-        await client.close();
-        await transport.close();
-      }
-    } finally {
-      await handle.close();
-    }
-  });
-
   it('非 loopback 主机未配置 token 时拒绝启动（fail-closed）', async () => {
     saveEnv('MCP_HTTP_AUTH_TOKEN');
     saveEnv('MCP_HTTP_ALLOW_INSECURE');
@@ -132,3 +106,4 @@ describe('MCP Streamable HTTP（office/media）', () => {
     ).rejects.toThrow(/MCP_HTTP_AUTH_TOKEN|ALLOW_INSECURE/);
   });
 });
+

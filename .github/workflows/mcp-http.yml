@@ -6,12 +6,8 @@ on:
   pull_request:
   workflow_dispatch:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  mcp-http-smoke:
+  office-http:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -22,7 +18,7 @@ jobs:
           bun-version: 1.4.4
       - name: Install dependencies
         run: bun install --frozen-lockfile
-      - name: Start servers and run independent HTTP MCP client smoke
+      - name: Start office HTTP MCP and run smoke
         shell: bash
         env:
           MCP_HTTP_AUTH_TOKEN: ci-smoke-token
@@ -30,16 +26,9 @@ jobs:
           set -euo pipefail
           bun run packages/office-mcp/src/httpServer.ts > /tmp/office-http.log 2>&1 &
           OFFICE_PID=$!
-          MEDIA_MCP_DOMAIN=image MEDIA_MCP_HTTP_PORT=3334 \
-            bun run packages/media-mcp/src/httpServer.ts > /tmp/media-http.log 2>&1 &
-          MEDIA_PID=$!
-          trap 'kill "${OFFICE_PID}" "${MEDIA_PID}" 2>/dev/null || true' EXIT
+          trap 'kill "${OFFICE_PID}" 2>/dev/null || true' EXIT
           for _ in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:3333/healthz >/dev/null \
-              && curl -fsS http://127.0.0.1:3334/healthz >/dev/null; then
-              break
-            fi
+            if curl -fsS http://127.0.0.1:3333/healthz >/dev/null; then break; fi
             sleep 1
           done
           bun run scripts/smoke-mcp-http.ts http://127.0.0.1:3333/mcp
-          bun run scripts/smoke-mcp-http.ts http://127.0.0.1:3334/mcp

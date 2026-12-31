@@ -9,7 +9,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json",
     "test": "bun test",
-    "smoke": "bun run scripts/smoke-office-media-mcp.ts",
+    "smoke": "bun run scripts/smoke-office-mcp.ts",
     "smoke:http": "bun run scripts/smoke-mcp-http.ts"
   },
   "overrides": {
@@ -37,7 +37,6 @@
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@openliri/mcp-http": "workspace:*",
     "@openliri/office-mcp": "workspace:*",
-    "@openliri/media-mcp": "workspace:*",
     "@openliri/mail-calendar-mcp": "workspace:*"
   },
   "dependencies": {

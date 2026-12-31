@@ -32,7 +32,6 @@
         "@modelcontextprotocol/sdk": "^1.29.0",
         "@openliri/mail-calendar-mcp": "workspace:*",
         "@openliri/mcp-http": "workspace:*",
-        "@openliri/media-mcp": "workspace:*",
         "@openliri/office-mcp": "workspace:*",
         "@types/node": "^22.0.0",
         "bun-types": "1.4.0",
@@ -54,20 +53,6 @@
       "version": "0.1.0",
       "dependencies": {
         "@modelcontextprotocol/sdk": "^1.29.0",
-      },
-    },
-    "packages/media-mcp": {
-      "name": "@openliri/media-mcp",
-      "version": "0.1.0",
-      "bin": {
-        "media-mcp": "./src/server.ts",
-        "media-mcp-http": "./src/httpServer.ts",
-      },
-      "dependencies": {
-        "@modelcontextprotocol/sdk": "^1.29.0",
-        "@openliri/infra": "0.1.0",
-        "@openliri/mcp-http": "0.1.0",
-        "@openliri/tool-media": "0.1.0",
       },
     },
     "packages/office-mcp": {
@@ -221,8 +206,6 @@
     "@openliri/mcp": ["@openliri/mcp@./vendor/mcp.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp-http": "0.1.0" } }, "sha512-iAKZMD9Moka6xPCn4NEsfkE/Mzqh+4bHA+7nUqrUJch9AqjQff5dkwEtN1URQRJvgpiUUa/HWExPFvbKDIxDQA=="],
 
     "@openliri/mcp-http": ["@openliri/mcp-http@workspace:packages/mcp-http"],
-
-    "@openliri/media-mcp": ["@openliri/media-mcp@workspace:packages/media-mcp"],
 
     "@openliri/notebook": ["@openliri/notebook@./vendor/notebook.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-60sGH1CZuN2C8+rdUe/tiejAvHI0dMrgh8ctIZZF9IGRQWh8IG7x5QeeX4vytlGNLOg1kC2Xuj7mmmZQbX5ipg=="],
 

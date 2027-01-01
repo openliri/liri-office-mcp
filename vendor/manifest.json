@@ -7,7 +7,7 @@
     },
     "infra.tgz": {
       "file": "infra.tgz",
-      "sha256": "d35ad0d6dd7710b20b4e1009e34b9643d8f9c936308b13c4a2efb16b1e93da1f"
+      "sha256": "43803318bbc82a765e8cce01b31ae7e0eb9ee8ec320de17aca016ea356346962"
     },
     "kernel.tgz": {
       "file": "kernel.tgz",
@@ -31,11 +31,11 @@
     },
     "office-doc.tgz": {
       "file": "office-doc.tgz",
-      "sha256": "69b42a266e36e6c9267a8eec23cd3026f294053766922fac4e8011cc8d467517"
+      "sha256": "adc271ca4b4c4c618b31b34e7a87429ad5ae6aef6f2f5ba67823dc64832da681"
     },
     "office-pdf.tgz": {
       "file": "office-pdf.tgz",
-      "sha256": "58a2e664fff661fe27f5a94544a22a3d3c43f283cb938387b601304f3c8b9f31"
+      "sha256": "865b0ed066e4c7a290b2fb30dd208d94c36b7aa8744b79a700fae1d0d28795b2"
     },
     "office.tgz": {
       "file": "office.tgz",
@@ -63,7 +63,7 @@
     },
     "tool-runtime.tgz": {
       "file": "tool-runtime.tgz",
-      "sha256": "4475ac02aaa5df31a24c280d6e8348f07e8108ea4f62d4927eb23def34a95b6b"
+      "sha256": "8ba43147167c73b0dc0b24dad4e9b4e96fc8519ca1b7bb338c25af8840278531"
     },
     "tool-web.tgz": {
       "file": "tool-web.tgz",

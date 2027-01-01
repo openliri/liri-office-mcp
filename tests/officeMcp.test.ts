@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it } from 'bun:test';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -27,6 +33,29 @@ function makeTempDir(): string {
   const dir = mkdtempSync(join(tmpdir(), 'liri-office-mcp-test-'));
   tempDirs.push(dir);
   return dir;
+}
+
+function buildMinimalPdf(): Buffer {
+  const stream = '0 0 1 rg 20 20 100 100 re f';
+  const bodies: Record<number, string> = {
+    1: '<< /Type /Catalog /Pages 2 0 R >>',
+    2: '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    3: '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 500] /Contents 4 0 R >>',
+    4: `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,
+  };
+  let pdf = '%PDF-1.4\n';
+  const offsets = new Array<number>(5).fill(0);
+  for (let n = 1; n <= 4; n++) {
+    offsets[n] = pdf.length;
+    pdf += `${n} 0 obj\n${bodies[n]}\nendobj\n`;
+  }
+  const xrefStart = pdf.length;
+  pdf += 'xref\n0 5\n0000000000 65535 f \n';
+  for (let n = 1; n <= 4; n++) {
+    pdf += `${String(offsets[n]).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`;
+  return Buffer.from(pdf, 'latin1');
 }
 
 function contentText(result: { content?: unknown }): string {
@@ -98,6 +127,74 @@ describe('office-mcp', () => {
       };
       expect(payload.failureKind).toBe('workspace_escape');
     }
+  });
+
+  it('office_session：创建草稿会话、工具写入草稿并在发布后覆盖原文件', async () => {
+    const dir = makeTempDir();
+    const pdfPath = join(dir, 'doc.pdf');
+    writeFileSync(pdfPath, buildMinimalPdf());
+    const before = readFileSync(pdfPath);
+
+    const created = await executeOfficeMcpTool(
+      'office_session',
+      { action: 'create', file_path: 'doc.pdf' },
+      { workspaceRoot: dir }
+    );
+    expect(created.isError).not.toBe(true);
+    const createdPayload = JSON.parse(contentText(created)) as {
+      ok: boolean;
+      data: { id: string; revision: number; draftPath: string };
+    };
+    expect(createdPayload.ok).toBe(true);
+    expect(createdPayload.data.revision).toBe(0);
+    expect(existsSync(createdPayload.data.draftPath)).toBe(true);
+
+    const rotate = await executeOfficeMcpTool(
+      'pdf',
+      { action: 'rotate', filepath: 'doc.pdf', pages: '1', rotation: 90 },
+      { workspaceRoot: dir }
+    );
+    expect(rotate.isError).not.toBe(true);
+    expect(readFileSync(pdfPath).equals(before)).toBe(true);
+
+    const got = await executeOfficeMcpTool(
+      'office_session',
+      { action: 'get', session_id: createdPayload.data.id },
+      { workspaceRoot: dir }
+    );
+    expect(got.isError).not.toBe(true);
+    const gotPayload = JSON.parse(contentText(got)) as {
+      data: { revision: number };
+    };
+    expect(gotPayload.data.revision).toBe(1);
+
+    const conflict = await executeOfficeMcpTool(
+      'office_session',
+      {
+        action: 'commit',
+        session_id: createdPayload.data.id,
+        expected_revision: 0,
+        mode: 'overwrite',
+      },
+      { workspaceRoot: dir }
+    );
+    expect(conflict.isError).toBe(true);
+    expect(
+      (JSON.parse(contentText(conflict)) as { code?: string }).code
+    ).toBe('REVISION_CONFLICT');
+
+    const committed = await executeOfficeMcpTool(
+      'office_session',
+      {
+        action: 'commit',
+        session_id: createdPayload.data.id,
+        expected_revision: 1,
+        mode: 'overwrite',
+      },
+      { workspaceRoot: dir }
+    );
+    expect(committed.isError).not.toBe(true);
+    expect(readFileSync(pdfPath).equals(before)).toBe(false);
   });
 
   it('doc_generate writes an artifact inside workspace without base64', async () => {

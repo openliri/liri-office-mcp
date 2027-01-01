@@ -15,3 +15,27 @@ export function createOfficeEditTool(...args: unknown[]): unknown;
 export function createDocumentRenderTool(...args: unknown[]): unknown;
 export function createDocInspectTool(...args: unknown[]): unknown;
 export function createPdfExtractTool(...args: unknown[]): unknown;
+export class OfficeEditSessionService {
+  constructor(options?: {
+    resolveOutputDir?: () => string;
+    now?: () => number;
+    idFactory?: () => string;
+    ttlMs?: number;
+  });
+  create(filePath: string): Promise<Record<string, unknown>>;
+  get(sessionId: string): Promise<Record<string, unknown> | null>;
+  undo(
+    sessionId: string,
+    expectedRevision: number
+  ): Promise<Record<string, unknown>>;
+  redo(
+    sessionId: string,
+    expectedRevision: number
+  ): Promise<Record<string, unknown>>;
+  commit(
+    sessionId: string,
+    expectedRevision: number,
+    options?: { mode?: 'overwrite' | 'copy'; filename?: string }
+  ): Promise<Record<string, unknown>>;
+  discard(sessionId: string): Promise<void>;
+}

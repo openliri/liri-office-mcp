@@ -11,6 +11,10 @@ import type {
   CallToolResult,
   Tool as McpToolDefinition,
 } from '@modelcontextprotocol/sdk/types.js';
+import {
+  executeOfficeSessionAction,
+  getOfficeMcpSessionService,
+} from './sessions';
 
 const MAX_DESCRIPTION_CHARS = 800;
 
@@ -21,6 +25,7 @@ export const OFFICE_MCP_TOOL_NAMES = [
   'file_convert',
   'document_render',
   'doc_inspect',
+  'office_session',
   'media_pdf_extract',
 ] as const;
 
@@ -294,6 +299,43 @@ const TOOL_SPECS: readonly OfficeMcpToolSpec[] = [
     ],
   },
   {
+    name: 'office_session',
+    liriName: 'office_session',
+    description:
+      'Manage interactive Office/PDF draft sessions. create starts a draft for a workspace docx/xlsx/pptx/pdf; office_edit and pdf automatically write to the active draft; get/undo/redo/commit (overwrite or copy) /discard manage the session and publish changes.',
+    params: [
+      {
+        name: 'action',
+        type: 'string',
+        description: 'Session action',
+        required: true,
+        enum: ['create', 'get', 'undo', 'redo', 'commit', 'discard'],
+      },
+      {
+        name: 'file_path',
+        type: 'string',
+        description: 'Existing document/PDF path for create',
+      },
+      { name: 'session_id', type: 'string', description: 'Session id' },
+      {
+        name: 'expected_revision',
+        type: 'number',
+        description: 'Expected draft revision for undo/redo/commit',
+      },
+      {
+        name: 'mode',
+        type: 'string',
+        description: 'Commit mode',
+        enum: ['overwrite', 'copy'],
+      },
+      {
+        name: 'copy_name',
+        type: 'string',
+        description: 'Optional copy filename when mode=copy',
+      },
+    ],
+  },
+  {
     name: 'media_pdf_extract',
     liriName: 'media_pdf_extract',
     description:
@@ -380,7 +422,10 @@ type LiriTool = {
   ) => Promise<Record<string, unknown>>;
 };
 
-async function createLiriTool(name: OfficeMcpToolName): Promise<LiriTool> {
+async function createLiriTool(
+  name: OfficeMcpToolName,
+  workspaceRoot: string
+): Promise<LiriTool> {
   switch (name) {
     case 'doc_generate': {
       const { DocGenerateTool } =
@@ -390,11 +435,31 @@ async function createLiriTool(name: OfficeMcpToolName): Promise<LiriTool> {
     case 'office_edit': {
       const { createOfficeEditTool } =
         await import('@openliri/office-doc/edit/OfficeEditTool');
-      return createOfficeEditTool() as unknown as LiriTool;
+      return createOfficeEditTool({
+        resolveOutputDir: () => workspaceRoot,
+        sessionToolPort: getOfficeMcpSessionService(workspaceRoot),
+      }) as unknown as LiriTool;
+    }
+    case 'office_session': {
+      return {
+        execute: async (input) => {
+          const outcome = await executeOfficeSessionAction(
+            workspaceRoot,
+            input
+          );
+          if (!outcome.ok) {
+            throw new Error(outcome.error ?? 'office session action failed');
+          }
+          return outcome.data ?? {};
+        },
+      };
     }
     case 'pdf': {
       const { createPDFTool } = await import('@openliri/tool-office/PDFTool');
-      return createPDFTool() as unknown as LiriTool;
+      return createPDFTool({
+        resolveOutputDir: () => workspaceRoot,
+        sessionToolPort: getOfficeMcpSessionService(workspaceRoot),
+      }) as unknown as LiriTool;
     }
     case 'file_convert': {
       const { FileConvertTool } =
@@ -627,7 +692,50 @@ export async function executeOfficeMcpTool(
   } as never;
 
   try {
-    const tool = await createLiriTool(spec.name);
+    if (spec.name === 'office_session') {
+      const outcome = await executeOfficeSessionAction(workspaceRoot, safeArgs);
+      if (!outcome.ok) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify({
+                ok: false,
+                tool: spec.name,
+                error: outcome.error ?? 'office session action failed',
+                failureKind: 'session_error',
+                ...(outcome.code ? { code: outcome.code } : {}),
+                ...(outcome.currentRevision !== undefined
+                  ? { currentRevision: outcome.currentRevision }
+                  : {}),
+                retryable: false,
+              }),
+            },
+          ],
+        };
+      }
+      const data = outcome.data ?? {};
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({
+              ok: true,
+              tool: spec.name,
+              data,
+              artifacts: [...new Set(collectArtifactPaths(data))],
+            }),
+          },
+        ],
+        structuredContent: {
+          ok: true,
+          tool: spec.name,
+          artifacts: [...new Set(collectArtifactPaths(data))],
+        },
+      };
+    }
+    const tool = await createLiriTool(spec.name, workspaceRoot);
     const result = (await tool.execute(safeArgs, context)) as {
       status?: string;
       success?: boolean;
@@ -665,6 +773,7 @@ export async function executeOfficeMcpTool(
     }
     const stripped = stripInlineBinary(result.data ?? null);
     const relocated = relocateArtifactsIntoWorkspace(stripped, workspaceRoot);
+
     const cleanData = relocated.data;
     const artifacts = [...new Set(collectArtifactPaths(cleanData))];
     let outputText: unknown = stripInlineBinary(result.output);

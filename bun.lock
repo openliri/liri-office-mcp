@@ -191,7 +191,7 @@
 
     "@openliri/docs": ["@openliri/docs@./vendor/docs.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "chalk": "^5.3.0" } }, "sha512-82b2YczjYxKYA8uN5ZVSRtJ4QCRbajSnwTh0XtKn1rIUtOFLexygo8X8hePeVs/YcfGHegZCdwwM3cxZPfOflA=="],
 
-    "@openliri/infra": ["@openliri/infra@./vendor/infra.tgz", { "dependencies": { "@napi-rs/canvas": "^0.1.100", "@openliri/kernel": "0.1.0", "@opentelemetry/api": "^1.9.1", "@opentelemetry/context-async-hooks": "^2.7.0", "@opentelemetry/core": "^2.7.0", "@opentelemetry/exporter-metrics-otlp-http": "^0.215.0", "@opentelemetry/exporter-metrics-otlp-proto": "^0.215.0", "@opentelemetry/exporter-trace-otlp-http": "^0.215.0", "@opentelemetry/exporter-trace-otlp-proto": "^0.215.0", "@opentelemetry/resources": "^2.7.0", "@opentelemetry/sdk-metrics": "^2.7.0", "@opentelemetry/sdk-trace-base": "^2.7.0", "@opentelemetry/semantic-conventions": "^1.40.0", "@pdf-lib/fontkit": "^1.1.1", "chalk": "^5.3.0", "commander": "^12.1.0", "croner": "^10.0.1", "glob": "^13.0.6", "gray-matter": "^4.0.3", "https-proxy-agent": "^7.0.4", "js-tiktoken": "^1.0.21", "js-yaml": "^4.2.0", "lru-cache": "^11.3.5", "mammoth": "^1.12.0", "pdf-lib": "^1.17.1", "pdfjs-dist": "^5.7.284", "sharp": "^0.34.5", "uuid": "^13.0.0", "xlsx": "0.20.2", "zod": "^3.23.0" } }, "sha512-u1XtPbGgEzSp82gL/i+bvNGYx1j43RE8greTGoPrInV0nVJEPTJS0e67I4m1dhf8H7RlVj1SR6QkXK5mJOk+MA=="],
+    "@openliri/infra": ["@openliri/infra@./vendor/infra.tgz", { "dependencies": { "@napi-rs/canvas": "^0.1.100", "@openliri/kernel": "0.1.0", "@opentelemetry/api": "^1.9.1", "@opentelemetry/context-async-hooks": "^2.7.0", "@opentelemetry/core": "^2.7.0", "@opentelemetry/exporter-metrics-otlp-http": "^0.215.0", "@opentelemetry/exporter-metrics-otlp-proto": "^0.215.0", "@opentelemetry/exporter-trace-otlp-http": "^0.215.0", "@opentelemetry/exporter-trace-otlp-proto": "^0.215.0", "@opentelemetry/resources": "^2.7.0", "@opentelemetry/sdk-metrics": "^2.7.0", "@opentelemetry/sdk-trace-base": "^2.7.0", "@opentelemetry/semantic-conventions": "^1.40.0", "@pdf-lib/fontkit": "^1.1.1", "chalk": "^5.3.0", "commander": "^12.1.0", "croner": "^10.0.1", "glob": "^13.0.6", "gray-matter": "^4.0.3", "https-proxy-agent": "^7.0.4", "js-tiktoken": "^1.0.21", "js-yaml": "^4.2.0", "lru-cache": "^11.3.5", "mammoth": "^1.12.0", "pdf-lib": "^1.17.1", "pdfjs-dist": "^5.7.284", "sharp": "^0.34.5", "uuid": "^13.0.0", "xlsx": "0.20.2", "zod": "^3.23.0" } }, "sha512-YfuBOcJ8xC2JCjJ1qRzz2VxkBS+6WJ6dpqgP5EHvBLDmqAin8OQvzPZMs5USx5ntFnwelD88+w/Frfcdth1FsA=="],
 
     "@openliri/kernel": ["@openliri/kernel@./vendor/kernel.tgz", { "dependencies": { "@opentelemetry/api": "^1.9.0" } }, "sha512-t/j+P8GlhU2DKORh/yCIAqwnE81Zj1WEaHu1a9PDqMapovDn5IC35RER/u7i/HhnyMphPRNPxBJWsTQe8K7JqQ=="],
 
@@ -207,15 +207,15 @@
 
     "@openliri/office": ["@openliri/office@./vendor/office.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/service": "0.1.0" }, "optionalDependencies": { "ical.js": "^2.0.0", "imapflow": "^1.0.0", "nodemailer": "^6.9.0" } }, "sha512-6LTCdPiBMtWtCAAkTgCk3Sz5BW2bxVtggiNCPmcWDCdOB3AzovoTSIIP0JPbXPUrky+rgTvK0yPnYy6SL3y/xQ=="],
 
-    "@openliri/office-doc": ["@openliri/office-doc@./vendor/office-doc.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/office-pdf": "0.1.0", "@openliri/service": "0.1.0" } }, "sha512-L0OusnNex9Xy6pD/n1BJPfFJg+NkDuikceiEI0yD5jcfKpemuTXa5Lxuhve8wm89irqu2CqGPwZdD5b9T9lLYw=="],
+    "@openliri/office-doc": ["@openliri/office-doc@./vendor/office-doc.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/office-pdf": "0.1.0", "@openliri/service": "0.1.0" } }, "sha512-P7ziORZWIrpimi2hYs8Lrw4FTdpzB/CPt2vdGXJ7dfsI4AfBUWb5VF/H6CSvzb9K4N1ItZ18CSBgVwbs3+5KUQ=="],
 
     "@openliri/office-mcp": ["@openliri/office-mcp@workspace:packages/office-mcp"],
 
-    "@openliri/office-pdf": ["@openliri/office-pdf@./vendor/office-pdf.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-jacOUxHHWbjkyBjrgc8/aLGIBK9kZTdOBNMC9/apWAdiGFN2bPlQDgs5Pihoeb3/6T6gelYsk6YxtPnfAu9bcQ=="],
+    "@openliri/office-pdf": ["@openliri/office-pdf@./vendor/office-pdf.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-ECF27/ThZHhUedu6+z4HWUA6CSYDQOZeF1S9k0iXtsBcWrdLdUgS0mlzoS6/9HK+f0KZVEpW2jtUwtmrXMjCpg=="],
 
     "@openliri/sandbox": ["@openliri/sandbox@./vendor/sandbox.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0" } }, "sha512-J5Qcohkia+0MenR3R+OrTkwMWFnGv9fZOvB+1iAZV5uUPOyPZcZ81Nj0MR1hbVHaQKqz943oNyJwa4f7eV6K2w=="],
 
-    "@openliri/service": ["@openliri/service@./vendor/service.tgz", { "dependencies": { "@growthbook/growthbook": "^1.6.5", "@modelcontextprotocol/sdk": "^1.29.0", "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@opentelemetry/api": "^1.9.1", "axios": "^1.15.0", "chalk": "^5.3.0", "commander": "^12.1.0", "uuid": "^13.0.0", "zod": "^3.23.0" } }, "sha512-iI632G6caLxDapmIrbSsOTgcmCvYKJ1SHPdwPSCkZISy4+fNm5p158ftY0uwp/g8OdxdPATtuQX9dCDZVEV6TQ=="],
+    "@openliri/service": ["@openliri/service@./vendor/service.tgz", { "dependencies": { "@growthbook/growthbook": "^1.6.5", "@modelcontextprotocol/sdk": "^1.29.0", "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@opentelemetry/api": "^1.9.1", "axios": "^1.15.0", "chalk": "^5.3.0", "commander": "^12.1.0", "uuid": "^13.0.0", "zod": "^3.23.0" } }, "sha512-UQEUY0bJykhBQjJIDX9bLyydXT2fkl64ck3ecevwb+bIlZSMUJpppd/GqHJPdbDcK/NAfkaLjarg0LHwSv7WrQ=="],
 
     "@openliri/tool-base": ["@openliri/tool-base@./vendor/tool-base.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-SZGNOHZ1KQp725LbCsu7v6xnnXPuexEo5lSYYHrz2rswstzTJ+aZQU244tRZflfZxlpQ/nvjwlJ+DuvXea4UmQ=="],
 
@@ -223,7 +223,7 @@
 
     "@openliri/tool-office": ["@openliri/tool-office@./vendor/tool-office.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/notebook": "0.1.0", "@openliri/office-doc": "0.1.0", "@openliri/service": "0.1.0", "@openliri/tool-base": "0.1.0", "mammoth": "^1.12.0", "xlsx": "0.20.2" } }, "sha512-dCsk5+n4oeZxr9xcphcnfi9o9euk+0TInlfF+vyFRra+FbJLEGJAx/j8VYnmrq6JUseY66W8LDX6IgyQUKS+RQ=="],
 
-    "@openliri/tool-runtime": ["@openliri/tool-runtime@./vendor/tool-runtime.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/sandbox": "0.1.0", "@openliri/tool-base": "0.1.0" } }, "sha512-SuC+tEs07FWMRKHAvkJZVxRCxsV8Pl7CtIWEgnk0IPuXM4tQMkZEAKw0S1+/gchqM1dSTDLD3GB2LznqO+l1iw=="],
+    "@openliri/tool-runtime": ["@openliri/tool-runtime@./vendor/tool-runtime.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/sandbox": "0.1.0", "@openliri/tool-base": "0.1.0" } }, "sha512-jGOal6yV6GViS6ki9UC8pYu7CmMjqGlctNtRvYEwqb0mLgpkaUZW74tx5Dk6ylk/9SnCr4659SS3sZsbKwWnLQ=="],
 
     "@openliri/tool-web": ["@openliri/tool-web@./vendor/tool-web.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/service": "0.1.0", "@openliri/tool-base": "0.1.0" } }, "sha512-1lSXnMZNqRL0Wh/m27H84LRt/4pv9dfhRjpD6wMSI2/urRCOAFdAfmjqZ8CMHbRRY3s16oQUC3Y4B6pYUL23bg=="],
 

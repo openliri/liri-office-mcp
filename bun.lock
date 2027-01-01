@@ -211,7 +211,7 @@
 
     "@openliri/office-mcp": ["@openliri/office-mcp@workspace:packages/office-mcp"],
 
-    "@openliri/office-pdf": ["@openliri/office-pdf@./vendor/office-pdf.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-6q6H2O9mjN23RTUMgU+mwPmMJmoDuS1s5mPUqHqyv6rMH8d8LvqoPZI+8OYxcZUxLq+HopjhObgg3MtnM13ZYA=="],
+    "@openliri/office-pdf": ["@openliri/office-pdf@./vendor/office-pdf.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-MueYCiK6mSmpIF4Q2OVCvt4blobi7ERUmuRqzPMLEGArwGx4Z4fwcRx128bM0utHlMTfEApzb+HrGgFklWTYgQ=="],
 
     "@openliri/sandbox": ["@openliri/sandbox@./vendor/sandbox.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0" } }, "sha512-J5Qcohkia+0MenR3R+OrTkwMWFnGv9fZOvB+1iAZV5uUPOyPZcZ81Nj0MR1hbVHaQKqz943oNyJwa4f7eV6K2w=="],
 

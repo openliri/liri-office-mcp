@@ -157,6 +157,38 @@ describe('office-mcp', () => {
     expect(rotate.isError).not.toBe(true);
     expect(readFileSync(pdfPath).equals(before)).toBe(true);
 
+    const overlayEdit = await executeOfficeMcpTool(
+      'pdf',
+      {
+        action: 'text_overlay',
+        filepath: 'doc.pdf',
+        page: 1,
+        text: 'MCP-OVERLAY',
+        x: 100,
+        y: 200,
+      },
+      { workspaceRoot: dir }
+    );
+    expect(overlayEdit.isError).not.toBe(true);
+
+    const overlaysResult = await executeOfficeMcpTool(
+      'office_session',
+      { action: 'overlays', session_id: createdPayload.data.id },
+      { workspaceRoot: dir }
+    );
+    expect(overlaysResult.isError).not.toBe(true);
+    const overlaysPayload = JSON.parse(contentText(overlaysResult)) as {
+      data: {
+        revision: number;
+        count: number;
+        overlays: Array<{ action: string; text?: string; revision: number }>;
+      };
+    };
+    expect(overlaysPayload.data.revision).toBe(2);
+    expect(overlaysPayload.data.count).toBe(1);
+    expect(overlaysPayload.data.overlays[0]?.action).toBe('text_overlay');
+    expect(overlaysPayload.data.overlays[0]?.text).toBe('MCP-OVERLAY');
+
     const got = await executeOfficeMcpTool(
       'office_session',
       { action: 'get', session_id: createdPayload.data.id },
@@ -166,7 +198,7 @@ describe('office-mcp', () => {
     const gotPayload = JSON.parse(contentText(got)) as {
       data: { revision: number };
     };
-    expect(gotPayload.data.revision).toBe(1);
+    expect(gotPayload.data.revision).toBe(2);
 
     const conflict = await executeOfficeMcpTool(
       'office_session',
@@ -188,7 +220,7 @@ describe('office-mcp', () => {
       {
         action: 'commit',
         session_id: createdPayload.data.id,
-        expected_revision: 1,
+        expected_revision: 2,
         mode: 'overwrite',
       },
       { workspaceRoot: dir }

@@ -93,6 +93,33 @@ export async function executeOfficeSessionAction(
           data: session as unknown as Record<string, unknown>,
         };
       }
+      case 'overlays': {
+        if (!sessionId) {
+          return {
+            ok: false,
+            error: 'session_id 必填',
+            code: 'INVALID_ARGUMENT',
+          };
+        }
+        const session = await service.get(sessionId);
+        if (!session) {
+          return {
+            ok: false,
+            error: '编辑会话不存在',
+            code: 'SESSION_NOT_FOUND',
+          };
+        }
+        const overlays = await service.listPdfOverlays(sessionId);
+        return {
+          ok: true,
+          data: {
+            sessionId,
+            revision: session.revision,
+            count: overlays.length,
+            overlays,
+          },
+        };
+      }
       case 'undo':
       case 'redo':
       case 'commit': {

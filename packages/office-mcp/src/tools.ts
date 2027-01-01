@@ -302,14 +302,14 @@ const TOOL_SPECS: readonly OfficeMcpToolSpec[] = [
     name: 'office_session',
     liriName: 'office_session',
     description:
-      'Manage interactive Office/PDF draft sessions. create starts a draft for a workspace docx/xlsx/pptx/pdf; office_edit and pdf automatically write to the active draft; get/undo/redo/commit (overwrite or copy) /discard manage the session and publish changes.',
+      'Manage interactive Office/PDF draft sessions. create starts a draft for a workspace docx/xlsx/pptx/pdf; office_edit and pdf automatically write to the active draft; get/overlays/undo/redo/commit (overwrite or copy) /discard manage the session and publish changes.',
     params: [
       {
         name: 'action',
         type: 'string',
         description: 'Session action',
         required: true,
-        enum: ['create', 'get', 'undo', 'redo', 'commit', 'discard'],
+        enum: ['create', 'get', 'overlays', 'undo', 'redo', 'commit', 'discard'],
       },
       {
         name: 'file_path',

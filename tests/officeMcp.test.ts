@@ -188,6 +188,64 @@ describe('office-mcp', () => {
     expect(overlaysPayload.data.count).toBe(1);
     expect(overlaysPayload.data.overlays[0]?.action).toBe('text_overlay');
     expect(overlaysPayload.data.overlays[0]?.text).toBe('MCP-OVERLAY');
+    const overlayRevision = overlaysPayload.data.overlays[0]!.revision;
+
+    const overlayUpdate = await executeOfficeMcpTool(
+      'pdf',
+      {
+        action: 'update_overlay',
+        filepath: 'doc.pdf',
+        target_revision: overlayRevision,
+        x: 150,
+        text: 'MCP-UPDATED',
+        bold: true,
+        text_shadow: true,
+      },
+      { workspaceRoot: dir }
+    );
+    expect(overlayUpdate.isError).not.toBe(true);
+    const overlaysAfterUpdate = await executeOfficeMcpTool(
+      'office_session',
+      { action: 'overlays', session_id: createdPayload.data.id },
+      { workspaceRoot: dir }
+    );
+    const updatedPayload = JSON.parse(contentText(overlaysAfterUpdate)) as {
+      data: {
+        revision: number;
+        overlays: Array<{
+          x?: number;
+          text?: string;
+          bold?: boolean;
+          textShadow?: boolean;
+        }>;
+      };
+    };
+    expect(updatedPayload.data.revision).toBe(3);
+    expect(updatedPayload.data.overlays[0]?.x).toBe(150);
+    expect(updatedPayload.data.overlays[0]?.text).toBe('MCP-UPDATED');
+    expect(updatedPayload.data.overlays[0]?.bold).toBe(true);
+    expect(updatedPayload.data.overlays[0]?.textShadow).toBe(true);
+
+    const overlayDelete = await executeOfficeMcpTool(
+      'pdf',
+      {
+        action: 'delete_overlay',
+        filepath: 'doc.pdf',
+        target_revision: overlayRevision,
+      },
+      { workspaceRoot: dir }
+    );
+    expect(overlayDelete.isError).not.toBe(true);
+    const overlaysAfterDelete = await executeOfficeMcpTool(
+      'office_session',
+      { action: 'overlays', session_id: createdPayload.data.id },
+      { workspaceRoot: dir }
+    );
+    const deletedPayload = JSON.parse(contentText(overlaysAfterDelete)) as {
+      data: { revision: number; count: number };
+    };
+    expect(deletedPayload.data.revision).toBe(4);
+    expect(deletedPayload.data.count).toBe(0);
 
     const got = await executeOfficeMcpTool(
       'office_session',
@@ -198,7 +256,7 @@ describe('office-mcp', () => {
     const gotPayload = JSON.parse(contentText(got)) as {
       data: { revision: number };
     };
-    expect(gotPayload.data.revision).toBe(2);
+    expect(gotPayload.data.revision).toBe(4);
 
     const conflict = await executeOfficeMcpTool(
       'office_session',
@@ -220,7 +278,7 @@ describe('office-mcp', () => {
       {
         action: 'commit',
         session_id: createdPayload.data.id,
-        expected_revision: 2,
+        expected_revision: 4,
         mode: 'overwrite',
       },
       { workspaceRoot: dir }

@@ -47,7 +47,7 @@
     },
     "service.tgz": {
       "file": "service.tgz",
-      "sha256": "e2730e52ef30ee365ffb1d014113ca0d1754be28ff150abbc91aa3378b4713c0"
+      "sha256": "bb657ebbf7e4b8df9dac753da17882ad7c24a01a0ec6c9588da142f325f0cb15"
     },
     "tool-base.tgz": {
       "file": "tool-base.tgz",

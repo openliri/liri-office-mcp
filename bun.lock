@@ -215,7 +215,7 @@
 
     "@openliri/sandbox": ["@openliri/sandbox@./vendor/sandbox.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0" } }, "sha512-J5Qcohkia+0MenR3R+OrTkwMWFnGv9fZOvB+1iAZV5uUPOyPZcZ81Nj0MR1hbVHaQKqz943oNyJwa4f7eV6K2w=="],
 
-    "@openliri/service": ["@openliri/service@./vendor/service.tgz", { "dependencies": { "@growthbook/growthbook": "^1.6.5", "@modelcontextprotocol/sdk": "^1.29.0", "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@opentelemetry/api": "^1.9.1", "axios": "^1.15.0", "chalk": "^5.3.0", "commander": "^12.1.0", "uuid": "^13.0.0", "zod": "^3.23.0" } }, "sha512-Fk86j7ov3kO0M1epJ3A+biKr9s3T2nJb/YL3I4I8SX576blHrVNLvJWoHvS/E27P7oIiSRonELHoReg/CSKXCg=="],
+    "@openliri/service": ["@openliri/service@./vendor/service.tgz", { "dependencies": { "@growthbook/growthbook": "^1.6.5", "@modelcontextprotocol/sdk": "^1.29.0", "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@opentelemetry/api": "^1.9.1", "axios": "^1.15.0", "chalk": "^5.3.0", "commander": "^12.1.0", "uuid": "^13.0.0", "zod": "^3.23.0" } }, "sha512-9hKEvpvGWbghgGKWHvfsv7/ZrsSXK1CdLkaWiFiNE/h3z2AGcBq1zxBpFbjaFS8dh3IfUU+CMzXPFyS3UcHwSA=="],
 
     "@openliri/tool-base": ["@openliri/tool-base@./vendor/tool-base.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-SZGNOHZ1KQp725LbCsu7v6xnnXPuexEo5lSYYHrz2rswstzTJ+aZQU244tRZflfZxlpQ/nvjwlJ+DuvXea4UmQ=="],
 

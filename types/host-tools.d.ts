@@ -38,4 +38,7 @@ export class OfficeEditSessionService {
     options?: { mode?: 'overwrite' | 'copy'; filename?: string }
   ): Promise<Record<string, unknown>>;
   discard(sessionId: string): Promise<void>;
+  listPdfOverlays(
+    sessionId: string
+  ): Promise<Array<Record<string, unknown>>>;
 }

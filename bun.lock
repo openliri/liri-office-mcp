@@ -207,7 +207,7 @@
 
     "@openliri/office": ["@openliri/office@./vendor/office.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/service": "0.1.0" }, "optionalDependencies": { "ical.js": "^2.0.0", "imapflow": "^1.0.0", "nodemailer": "^6.9.0" } }, "sha512-6LTCdPiBMtWtCAAkTgCk3Sz5BW2bxVtggiNCPmcWDCdOB3AzovoTSIIP0JPbXPUrky+rgTvK0yPnYy6SL3y/xQ=="],
 
-    "@openliri/office-doc": ["@openliri/office-doc@./vendor/office-doc.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/office-pdf": "0.1.0", "@openliri/service": "0.1.0" } }, "sha512-GU/hO8ZnIpJgmtAn8HPRp9Qov8l29YToayEwI4aQ4/Ly2CPGZ33mMowFwnVXDnkzdNYGD9AnDtSEW71Wwaxihg=="],
+    "@openliri/office-doc": ["@openliri/office-doc@./vendor/office-doc.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/office-pdf": "0.1.0", "@openliri/service": "0.1.0" } }, "sha512-rrqmYpsN6KawYc+w6feS77QqGYUODzzmcZhUI0Eoa1rc8tik/ZKFx29eIDMtMXfMBut3rOlH8Cu37gclODNpEg=="],
 
     "@openliri/office-mcp": ["@openliri/office-mcp@workspace:packages/office-mcp"],
 
@@ -215,7 +215,7 @@
 
     "@openliri/sandbox": ["@openliri/sandbox@./vendor/sandbox.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0" } }, "sha512-J5Qcohkia+0MenR3R+OrTkwMWFnGv9fZOvB+1iAZV5uUPOyPZcZ81Nj0MR1hbVHaQKqz943oNyJwa4f7eV6K2w=="],
 
-    "@openliri/service": ["@openliri/service@./vendor/service.tgz", { "dependencies": { "@growthbook/growthbook": "^1.6.5", "@modelcontextprotocol/sdk": "^1.29.0", "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@opentelemetry/api": "^1.9.1", "axios": "^1.15.0", "chalk": "^5.3.0", "commander": "^12.1.0", "uuid": "^13.0.0", "zod": "^3.23.0" } }, "sha512-9hKEvpvGWbghgGKWHvfsv7/ZrsSXK1CdLkaWiFiNE/h3z2AGcBq1zxBpFbjaFS8dh3IfUU+CMzXPFyS3UcHwSA=="],
+    "@openliri/service": ["@openliri/service@./vendor/service.tgz", { "dependencies": { "@growthbook/growthbook": "^1.6.5", "@modelcontextprotocol/sdk": "^1.29.0", "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@opentelemetry/api": "^1.9.1", "axios": "^1.15.0", "chalk": "^5.3.0", "commander": "^12.1.0", "uuid": "^13.0.0", "zod": "^3.23.0" } }, "sha512-6o3x5nJFdmM6lPL1osQk9DOjQWScGvOfnkLzR2jsLzQgYdOeBjFmV0Hjy+nShQq4xG4q+a2CFyZK7GuchuLAKQ=="],
 
     "@openliri/tool-base": ["@openliri/tool-base@./vendor/tool-base.tgz", { "dependencies": { "@openliri/infra": "0.1.0" } }, "sha512-SZGNOHZ1KQp725LbCsu7v6xnnXPuexEo5lSYYHrz2rswstzTJ+aZQU244tRZflfZxlpQ/nvjwlJ+DuvXea4UmQ=="],
 

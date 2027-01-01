@@ -7,7 +7,7 @@
     },
     "infra.tgz": {
       "file": "infra.tgz",
-      "sha256": "c7e6077ce7451e9b327d7139ba331e6cf83ff15677fb2e823e1011de39978044"
+      "sha256": "79f94e1e53426787effabc38bcf56a92b6567297bcc5ad1842bd89ec2110ed36"
     },
     "kernel.tgz": {
       "file": "kernel.tgz",
@@ -31,11 +31,11 @@
     },
     "office-doc.tgz": {
       "file": "office-doc.tgz",
-      "sha256": "248277006e6dc74dfb731696c7ebc07c762d031dac195ed5eeea1c07ab043f01"
+      "sha256": "88d1002391b6fcf88c2d91c97a3f23fab8ca18c5fe91850fbd517dd90d82132c"
     },
     "office-pdf.tgz": {
       "file": "office-pdf.tgz",
-      "sha256": "0bc726e33c11a311a70e8c05ef33fe551b8e287598150fdfe739f5fb2cc0573a"
+      "sha256": "4263876f5224e1b556fc038de59aefc62f08fc7bf82a77738dc12d074d9f3cb8"
     },
     "office.tgz": {
       "file": "office.tgz",

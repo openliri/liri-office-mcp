@@ -207,7 +207,7 @@
 
     "@openliri/office": ["@openliri/office@./vendor/office.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/service": "0.1.0" }, "optionalDependencies": { "ical.js": "^2.0.0", "imapflow": "^1.0.0", "nodemailer": "^6.9.0" } }, "sha512-6LTCdPiBMtWtCAAkTgCk3Sz5BW2bxVtggiNCPmcWDCdOB3AzovoTSIIP0JPbXPUrky+rgTvK0yPnYy6SL3y/xQ=="],
 
-    "@openliri/office-doc": ["@openliri/office-doc@./vendor/office-doc.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/office-pdf": "0.1.0", "@openliri/service": "0.1.0" } }, "sha512-slGhXGPk7LN3cgAhofpD7tmQmQ8BwNgqJoU80QIhfNaZl0SeYD41q1OCN7IX4kNLaBu0W4+nnuLdI0AJQtVkYQ=="],
+    "@openliri/office-doc": ["@openliri/office-doc@./vendor/office-doc.tgz", { "dependencies": { "@openliri/infra": "0.1.0", "@openliri/kernel": "0.1.0", "@openliri/mcp": "0.1.0", "@openliri/office-pdf": "0.1.0", "@openliri/service": "0.1.0" } }, "sha512-CMpNFbPRIfTKtc0dosA27M52G5i6SPePQeDs9K8Ba80MnOUkmNYgScrgCFfJ8oDz6splWjVigyvzecxi4JlAgw=="],
 
     "@openliri/office-mcp": ["@openliri/office-mcp@workspace:packages/office-mcp"],
 
